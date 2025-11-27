@@ -14,7 +14,8 @@
 \usepackage{tabularx} % for making tables with fixed width columns
 \usepackage{array} % tabularx requires this
 \usepackage[dvipsnames]{xcolor} % for coloring text
-\definecolor{primaryColor}{RGB}{0, 79, 144} % define primary color
+\definecolor{primaryColor}{RGB}{10, 92, 168} % define primary color
+\definecolor{accentColor}{RGB}{242, 143, 59} % supporting accent
 
 \usepackage{enumitem} % for customizing lists
 \usepackage{fontawesome5} % for using icons
@@ -66,7 +67,7 @@
 \makeatother
 \pagestyle{customFooterStyle}
 
-\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large\color{primaryColor}}{}{0pt}{}[\color{primaryColor}\vspace{1pt}\titlerule]
 
 \titlespacing{\section}{
     % left space:
