@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İbrahim Tınas | Publications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0a5ca8;
+      --primary-soft: rgba(10, 92, 168, 0.12);
+      --bg: #eef3fb;
+      --card-bg: rgba(255, 255, 255, 0.7);
+      --text-main: #0f172a;
+      --text-muted: #6b7280;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+      --shadow-subtle: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    body.dark {
+      --primary: #58a6ff;
+      --primary-soft: rgba(88, 166, 255, 0.12);
+      --bg: #0c162d;
+      --card-bg: rgba(17, 24, 39, 0.65);
+      --text-main: #e5e7eb;
+      --text-muted: #94a3b8;
+      --shadow-soft: 0 20px 40px rgba(0, 0, 0, 0.45);
+      --shadow-subtle: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #f4f7ff 0%, var(--bg) 45%, #ffffff 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 18px 52px;
+      transition: background 260ms ease, color 260ms ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .bg-blobs { position: fixed; inset: 0; overflow: hidden; z-index: -10; filter: blur(70px); pointer-events: none; }
+    .blob { position: absolute; width: 520px; height: 520px; border-radius: 50%; opacity: 0.55; animation: float 18s ease-in-out infinite alternate; }
+    .blob.blue { background: radial-gradient(circle, rgba(0, 123, 255, 0.5), transparent 65%); top: -180px; left: -120px; }
+    .blob.purple { background: radial-gradient(circle, rgba(168, 85, 247, 0.55), transparent 70%); bottom: -200px; right: -160px; animation-delay: 4s; }
+    @keyframes float { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(60px, -40px) scale(1.08); } 100% { transform: translate(-50px, 30px) scale(1); } }
+    .page { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; margin-bottom: 20px; background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 18px; box-shadow: var(--shadow-subtle); backdrop-filter: blur(16px); }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 600; padding: 8px 12px; border-radius: 12px; transition: color 200ms ease, background 200ms ease, transform 200ms ease; }
+    .nav-links a:hover { color: var(--primary); background: var(--primary-soft); transform: translateY(-1px); }
+    #theme-toggle { border: none; background: var(--primary-soft); color: var(--text-main); padding: 8px 12px; border-radius: 12px; cursor: pointer; font-size: 1rem; box-shadow: var(--shadow-subtle); transition: background 200ms ease, transform 200ms ease; }
+    #theme-toggle:hover { transform: translateY(-1px); background: rgba(10, 92, 168, 0.18); }
+    .glass { background: var(--card-bg); border-radius: 20px; padding: 22px; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: var(--shadow-soft); backdrop-filter: blur(14px); animation: fadeUp 0.8s ease both; }
+    h1 { font-size: clamp(2rem, 3vw, 2.3rem); margin-bottom: 6px; }
+    p.subtitle { color: var(--text-muted); margin-bottom: 12px; }
+    .pub-list { display: grid; gap: 14px; margin-top: 12px; }
+    .pub-card { padding: 18px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.35); background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(255,255,255,0.75)); box-shadow: var(--shadow-subtle); transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease; }
+    body.dark .pub-card { background: linear-gradient(145deg, rgba(17,24,39,0.88), rgba(17,24,39,0.72)); }
+    .pub-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); border-color: rgba(10,92,168,0.35); }
+    .pub-title { font-size: 1.05rem; margin-bottom: 6px; }
+    .pub-venue { color: var(--primary); font-weight: 700; }
+    .pub-notes { color: var(--text-muted); margin-top: 6px; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs">
+    <div class="blob blue"></div>
+    <div class="blob purple"></div>
+  </div>
+  <div class="page">
+    <nav class="navbar glass" aria-label="Primary">
+      <div class="nav-links">
+        <a href="index.html">CV</a>
+        <a href="projects.html">Projects</a>
+        <a href="publications.html">Publications</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </nav>
+
+    <section class="glass">
+      <h1>Publications</h1>
+      <p class="subtitle">Peer-reviewed work and academic contributions.</p>
+      <div class="pub-list">
+        <article class="pub-card">
+          <div class="pub-venue">IEEE IECBES 2024</div>
+          <h3 class="pub-title">A Comprehensive Method for Spine Segmentation and Scoliosis Classification Using YOLOv8 and Curvature Analysis</h3>
+          <p class="pub-notes">Combines YOLOv8-based vertebrae segmentation with curvature-driven feature extraction to improve scoliosis grading accuracy.</p>
+        </article>
+        <article class="pub-card">
+          <div class="pub-venue">Workshop — Multispectral Vision</div>
+          <h3 class="pub-title">Thermal-RGB Fusion Strategies for Low-Light Object Detection</h3>
+          <p class="pub-notes">Explores lightweight fusion networks for real-time deployment on edge devices such as NVIDIA Jetson Orin.</p>
+        </article>
+        <article class="pub-card">
+          <div class="pub-venue">Student Research</div>
+          <h3 class="pub-title">Wi-Fi Fingerprinting Enhancements for Indoor Positioning</h3>
+          <p class="pub-notes">Presents comparative modeling of ANN, Random Forest, KNN, and SVM techniques on RSSI datasets for improved indoor localization.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("theme-toggle");
+    const body = document.body;
+
+    if (localStorage.getItem("theme") === "dark") {
+      body.classList.add("dark");
+      toggle.textContent = "🌞";
+    }
+
+    toggle.addEventListener("click", () => {
+      body.classList.toggle("dark");
+      const isDark = body.classList.contains("dark");
+      toggle.textContent = isDark ? "🌞" : "🌙";
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    });
+  </script>
+</body>
+</html>
